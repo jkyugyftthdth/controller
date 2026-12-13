@@ -46,7 +46,7 @@ $$(".hold").forEach(el => {
     if (v === on) return; on = v;
     held[k] = (held[k] || 0) + (v ? 1 : -1);
     held[k] > 0 ? S.k.add(k) : S.k.delete(k);
-    el.classList.toggle("on", v); mark();
+    el.classList.toggle("on", v); flush();   // send at once: a fast tap (down+up inside one frame) must not be merged away
   };
   el._release = () => set(false);
   el.addEventListener("pointerdown", e => { e.preventDefault(); cap(el, e.pointerId); set(true); buzz(12); });
